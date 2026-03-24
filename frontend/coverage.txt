@@ -1,0 +1,37 @@
+
+> frontend@0.1.0 test
+> vitest run --coverage
+
+
+[1m[46m RUN [49m[22m [36mv4.1.0 [39m[90m/Users/pratyushkhanal/resume/frontend[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32m✓[39m src/components/__tests__/Editor.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 80[2mms[22m[39m
+ [32m✓[39m src/components/__tests__/Preview.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 48[2mms[22m[39m
+ [32m✓[39m src/components/__tests__/DocumentSettings.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 70[2mms[22m[39m
+ [32m✓[39m src/components/__tests__/Navbar.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 63[2mms[22m[39m
+ [32m✓[39m src/components/__tests__/SectionEditor.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[32m 155[2mms[22m[39m
+ [32m✓[39m src/components/__tests__/ControlPanel.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[32m 74[2mms[22m[39m
+ [32m✓[39m src/components/__tests__/VisualEditor.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[32m 181[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m      Tests [22m [1m[32m40 passed[39m[22m[90m (40)[39m
+[2m   Start at [22m 13:10:03
+[2m   Duration [22m 1.42s[2m (transform 272ms, setup 441ms, import 1.84s, tests 671ms, environment 4.59s)[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   55.17 |    61.05 |   51.61 |   56.93 |                   
+ components        |   56.58 |    62.79 |   51.66 |   58.67 |                   
+  ControlPanel.tsx |      75 |       80 |      50 |      75 | 9                 
+  ...tSettings.tsx |   52.77 |       50 |   57.14 |   57.57 | 81-107,128        
+  Editor.tsx       |     100 |      100 |     100 |     100 |                   
+  Navbar.tsx       |     100 |      100 |     100 |     100 |                   
+  Preview.tsx      |     100 |      100 |     100 |     100 |                   
+  ...ionEditor.tsx |   52.63 |    71.42 |      50 |   54.28 | ...,83-96,108-146 
+  VisualEditor.tsx |   47.36 |    28.57 |    40.9 |   47.22 | ...51,78-82,95-98 
+ lib               |   43.75 |    44.44 |      50 |   43.75 |                   
+  api.ts           |   43.75 |    44.44 |      50 |   43.75 | 17-18,25-33       
+-------------------|---------|----------|---------|---------|-------------------

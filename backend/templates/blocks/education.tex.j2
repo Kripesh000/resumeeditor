@@ -1,0 +1,19 @@
+% Education Block
+\vspace{ {{ theme.section_spacing|default('2ex') }} }
+\section*{ {{ section.title }} }
+{% for item in section.items %}
+\noindent {\large \bfseries {{ item.institution }} } \hfill {{ item.location }}
+{% if item.degree or item.date %}
+\\ {\small \color{gray!80} {{ item.degree }} } \hfill {\small \color{gray} {{ item.date }} }
+{% endif %}
+{% if item.bullets %}
+\begin{itemize}
+    {% for bullet in item.bullets %}
+    {% if bullet %}
+    \item {{ bullet }}
+    {% endif %}
+    {% endfor %}
+\end{itemize}
+{% endif %}
+\vspace{1.5ex}
+{% endfor %}

@@ -1,0 +1,107 @@
+\documentclass[{{ settings.font_size|default('10pt') }}, {{ settings.paper_size|default('a4paper') }}]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+{% if settings.font_family == 'inter' %}
+{% elif settings.font_family == 'sourcesanspro' %}
+{% elif settings.font_family == 'Roboto' %}
+{% elif settings.font_family == 'Montserrat' %}
+\renewcommand{\familydefault}{\sfdefault}
+{% elif settings.font_family == 'serif' %}
+{% elif settings.font_family == 'Lora' %}
+{% elif settings.font_family == 'Courier Prime' %}
+\renewcommand{\familydefault}{\ttdefault}
+{% else %}
+{% endif %}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{amssymb}
+
+\usepackage{setspace}
+
+\geometry{
+    {{ settings.paper_size|default('a4paper') }},
+    margin={{ settings.margins|default('0.5in') }}
+}
+
+\definecolor{TECHBLUE}{HTML}{0F172A}
+\definecolor{TECHGRAY}{HTML}{64748B}
+\definecolor{TECHLIGHTGRAY}{HTML}{CBD5E1}
+{% set t_accent = settings.primary_color|default('#0EA5E9')|replace('#', '') -%}
+{% if not t_accent %}{% set t_accent = '0EA5E9' %}{% endif -%}
+\definecolor{TECHACCENT}{HTML}{ {{- t_accent -}} }
+
+\pagestyle{empty}
+\setstretch{ {{ settings.line_height|default('1.05') }} }
+\setlist[itemize]{noitemsep, topsep=1pt, leftmargin=1.2em, label={\color{TECHACCENT}--}}
+
+\titleformat{\section}{\color{TECHACCENT}\normalsize\bfseries\MakeUppercase}{}{0em}{}[\vspace{0.1ex}{\color{TECHLIGHTGRAY}\hrule}\vspace{0.3ex}]
+\titlespacing{\section}{0pt}{1.5ex}{0.5ex}
+
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% Compact tech header
+{\Large \bfseries {{ personal.name }}}
+{% set head_left = [] %}
+{% if personal.email %}{% set _ = head_left.append(personal.email) %}{% endif %}
+{% if personal.phone %}{% set _ = head_left.append(personal.phone) %}{% endif %}
+{% if head_left %}
+\hfill {\small\color{TECHGRAY} {{ head_left|join(' | ') }} }
+{% endif %}
+
+\vspace{0.8ex}
+{% set head_sub = [] %}
+{% if personal.title %}{% set _ = head_sub.append(personal.title) %}{% endif %}
+{% if personal.location %}{% set _ = head_sub.append(personal.location) %}{% endif %}
+{% if personal.website %}{% set _ = head_sub.append("\href{https://" ~ personal.website ~ "}{ " ~ personal.website ~ " }") %}{% endif %}
+{% if personal.github %}{% set _ = head_sub.append("\href{https://github.com/" ~ personal.github ~ "}{ " ~ personal.github ~ " }") %}{% endif %}
+{% if head_sub %}
+\par {\color{TECHGRAY}\small {{ head_sub|join(' | ') }} }
+{% endif %}
+\vspace{0.5ex}
+{\color{TECHACCENT}\hrule height 1.5pt}
+
+\vspace{1.5ex}
+
+{% for section in sections %}
+\section*{ {{ section.title }} }
+{% if section.type == 'experience' or section.type == 'education' or section.type == 'projects' %}
+    {% for item in section.items %}
+    \noindent {\bfseries {{ item.organization|default(item.institution) }} } | {\color{TECHGRAY}\itshape {{ item.role|default(item.degree) }} } \hfill {\color{TECHGRAY}\small {{ item.date }} \;$\cdot$\; {{ item.location }} }
+    {% if item.bullets and item.bullets|join('')|trim %}
+    \begin{itemize}
+        {% for bullet in item.bullets %}
+        {% if bullet %}\item {\small {{ bullet }} }{% endif %}
+        {% endfor %}
+    \end{itemize}
+    {% endif %}
+    \vspace{0.5ex}
+    {% endfor %}
+{% elif section.type == 'skills' %}
+    {% for category in section.items %}
+    \noindent {\bfseries {{ category.label }}: } {\small\color{TECHGRAY} {{ category['list']|join(' $\cdot$ ') }} } \par \vspace{0.2ex}
+    {% endfor %}
+{% elif section.type == 'other' %}
+    {% for item in section.items %}
+    \noindent {\bfseries {{ item.title }} } {% if item.date %}\hfill {\color{TECHGRAY}\small {{ item.date }} }{% endif %}
+    {% if item.subtitle %} \par {\color{TECHGRAY}\itshape {{ item.subtitle }} } {% endif %}
+    {% if item.bullets and item.bullets|join('')|trim %}
+    \begin{itemize}
+        {% for bullet in item.bullets %}
+        {% if bullet %}\item {\small {{ bullet }} }{% endif %}
+        {% endfor %}
+    \end{itemize}
+    {% endif %}
+    \vspace{0.5ex}
+    {% endfor %}
+{% else %}
+    {{ section.content }}
+{% endif %}
+{% endfor %}
+
+\end{document}

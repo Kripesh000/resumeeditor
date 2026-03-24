@@ -1,0 +1,14 @@
+{% for item in section.items %}
+\noindent \textbf{ {{ item.organization|default(item.institution) }} } \hfill {{ item.location }}
+{% if item.role or item.degree or item.date %}
+\\ \textit{ {{ item.role|default(item.degree) }} } \hfill {{ item.date }}
+{% endif %}
+{% if item.bullets %}
+\begin{itemize}
+    {% for bullet in item.bullets %}
+    {% if bullet %}\item {{ bullet }}{% endif %}
+    {% endfor %}
+\end{itemize}
+{% endif %}
+\vspace{1ex}
+{% endfor %}

@@ -1,0 +1,113 @@
+\documentclass[9pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage{courier}
+\renewcommand{\familydefault}{\ttdefault}
+
+\usepackage{setspace}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{amssymb}
+
+
+\definecolor{primary}{HTML}{000000}
+
+
+\geometry{
+    a4paper,
+    margin=0.35in
+}
+
+
+\setstretch{ 0.8 }
+
+
+
+\setlength{\parskip}{1ex}
+
+
+\pagestyle{empty}
+\setlist[itemize]{noitemsep, topsep=0pt, leftmargin=1.5em}
+
+
+\renewcommand{\labelitemi}{$\bullet$}
+
+
+\titleformat{\section}{\large\scshape\raggedright\color{primary}}{}{0em}{}[\color{primary}\titlerule]
+
+\titlespacing{\section}{0pt}{1.5ex}{1ex}
+
+
+\begin{document}
+
+\centerline{\huge \scshape \textcolor{primary}{ John Doe }}
+\vspace{0.5ex}
+\centerline{
+    john@example.com
+     | +1 234 567 890
+     | San Francisco, CA
+}
+\centerline{
+    \href{https://johndoe.com}{ johndoe.com }
+     | \href{https://github.com/johndoe}{ github.com/johndoe }
+}
+
+\vspace{2ex}
+
+
+\section*{ Experience }
+
+    
+    \noindent \textbf{ Tech Corp } \hfill San Francisco, CA \\
+    \textit{ Senior Software Engineer } \hfill 2020 -- Present
+    
+    \begin{itemize}
+        
+        \item Designed and implemented a modular resume editor using Next.js and FastAPI.
+        
+        \item Integrated Tectonic for high-fidelity LaTeX compilation in the cloud.
+        
+    \end{itemize}
+    
+    \vspace{1ex}
+    
+
+
+\section*{ Skills }
+
+    \begin{itemize}
+    
+        \item \textbf{ Languages: } Rust, Python, TypeScript, LaTeX
+    
+        \item \textbf{ Frameworks: } React, Next.js, FastAPI, Tailwind CSS
+    
+    \end{itemize}
+
+
+\section*{ Experience }
+
+    
+
+
+\section*{ Education }
+
+    
+    \noindent \textbf{ Fisk University  } \hfill Nashville \\
+    \textit{ Bachelor of Science in Computer Science } \hfill 2024-2026
+    
+    \begin{itemize}
+        
+        \item Coursework:
+        
+    \end{itemize}
+    
+    \vspace{1ex}
+    
+
+
+
+\end{document}

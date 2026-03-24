@@ -1,0 +1,116 @@
+\documentclass[{{ settings.font_size|default('11pt') }}, {{ settings.paper_size|default('a4paper') }}]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+{% if settings.font_family == 'inter' %}
+{% elif settings.font_family == 'sourcesanspro' %}
+{% elif settings.font_family == 'Roboto' %}
+{% elif settings.font_family == 'Montserrat' %}
+\renewcommand{\familydefault}{\sfdefault}
+{% elif settings.font_family == 'serif' %}
+{% elif settings.font_family == 'Lora' %}
+{% elif settings.font_family == 'Courier Prime' %}
+\renewcommand{\familydefault}{\ttdefault}
+{% else %}
+{% endif %}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{amssymb}
+\usepackage{setspace}
+
+{% set p_color = settings.primary_color|default('#000000')|replace('#', '') -%}
+{% if not p_color %}{% set p_color = '000000' %}{% endif -%}
+\definecolor{PRIMARY}{HTML}{ {{- p_color -}} }
+
+\geometry{
+    {{ settings.paper_size|default('a4paper') }},
+    margin={{ settings.margins|default('1in') }}
+}
+
+\setstretch{ {{ settings.line_height|default('1.15') }} }
+
+\pagestyle{empty}
+\setlist[itemize]{noitemsep, topsep=0pt, leftmargin=1.5em}
+
+{% if settings.bullet_style == 'square' %}
+\renewcommand{\labelitemi}{$\blacksquare$}
+{% elif settings.bullet_style == 'arrow' %}
+\renewcommand{\labelitemi}{$\rightarrow$}
+{% elif settings.bullet_style == 'hyphen' %}
+\renewcommand{\labelitemi}{--}
+{% elif settings.bullet_style == 'none' %}
+\renewcommand{\labelitemi}{}
+{% else %}
+\renewcommand{\labelitemi}{$\bullet$}
+{% endif %}
+
+
+\titleformat{\section}{\Large\bfseries\color{gray!80!black}}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{2ex}{1.5ex}
+
+\begin{document}
+
+{\Huge \bfseries {{ personal.name }}}
+
+{% set header_items = [] %}
+{% if personal.title %}{% set _ = header_items.append(personal.title) %}{% endif %}
+{% if personal.email %}{% set _ = header_items.append(personal.email) %}{% endif %}
+{% if personal.phone %}{% set _ = header_items.append(personal.phone) %}{% endif %}
+{% if personal.location %}{% set _ = header_items.append(personal.location) %}{% endif %}
+{% if header_items %}
+\par \vspace{0.8ex}
+{\color{gray} {{ header_items|join(' | ') }} }
+{% endif %}
+
+{% set social_items = [] %}
+{% if personal.website %}{% set _ = social_items.append("\href{https://" ~ personal.website ~ "}{ " ~ personal.website ~ " }") %}{% endif %}
+{% if personal.github %}{% set _ = social_items.append("\href{https://github.com/" ~ personal.github ~ "}{ github.com/" ~ personal.github ~ " }") %}{% endif %}
+{% if social_items %}
+\par \vspace{0.5ex}
+{\small {{ social_items|join(' | ') }} }
+{% endif %}
+
+\vspace{3ex}
+
+{% for section in sections %}
+\section*{ {{ section.title }} }
+{% if section.type == 'experience' or section.type == 'education' or section.type == 'projects' %}
+    {% for item in section.items %}
+    \noindent {\large \bfseries {{ item.organization|default(item.institution) }} } \hfill {{ item.location }} \\
+    {\small \color{gray!80} {{ item.role|default(item.degree) }} } \hfill {\small \color{gray} {{ item.date }} }
+    {% if item.bullets and item.bullets|join('')|trim %}
+    \begin{itemize}
+        {% for bullet in item.bullets %}
+        {% if bullet %}\item {{ bullet }}{% endif %}
+        {% endfor %}
+    \end{itemize}
+    {% endif %}
+    \vspace{1.5ex}
+    {% endfor %}
+{% elif section.type == 'skills' %}
+    \begin{itemize}
+    {% for category in section.items %}
+        \item \textbf{ {{ category.label }}: } {{ category['list']|join(', ') }}
+    {% endfor %}
+    \end{itemize}
+{% elif section.type == 'other' %}
+    {% for item in section.items %}
+    \noindent \textbf{ {{ item.title }} } {% if item.date %}\hfill {\small \color{gray} {{ item.date }} }{% endif %}
+    {% if item.subtitle %} \\ {\small \color{gray!80} {{ item.subtitle }} } {% endif %}
+    {% if item.bullets and item.bullets|join('')|trim %}
+    \begin{itemize}
+        {% for bullet in item.bullets %}
+        {% if bullet %}\item {{ bullet }}{% endif %}
+        {% endfor %}
+    \end{itemize}
+    {% endif %}
+    \vspace{1.5ex}
+    {% endfor %}
+{% else %}
+    {{ section.content }}
+{% endif %}
+{% endfor %}
+
+\end{document}

@@ -1,0 +1,104 @@
+\documentclass[{{ settings.font_size|default('11pt') }}, {{ settings.paper_size|default('a4paper') }}]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+{% if settings.font_family == 'inter' %}
+{% elif settings.font_family == 'sourcesanspro' %}
+{% elif settings.font_family == 'Roboto' %}
+{% elif settings.font_family == 'Montserrat' %}
+\renewcommand{\familydefault}{\sfdefault}
+{% elif settings.font_family == 'serif' %}
+{% elif settings.font_family == 'Lora' %}
+{% elif settings.font_family == 'Courier Prime' %}
+\renewcommand{\familydefault}{\ttdefault}
+{% else %}
+{% endif %}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{amssymb}
+
+
+
+\usepackage{setspace}
+
+\geometry{
+    {{ settings.paper_size|default('a4paper') }},
+    margin={{ settings.margins|default('1in') }}
+}
+
+{% set p_color = settings.primary_color|default('#64748B')|replace('#', '') -%}
+{% if not p_color %}{% set p_color = '64748B' %}{% endif -%}
+\definecolor{PRIMARY}{HTML}{ {{- p_color -}} }
+\definecolor{ACCENTGRAY}{gray}{0.45}
+\definecolor{LIGHTGRAY}{gray}{0.7}
+
+\pagestyle{empty}
+\setstretch{ {{ settings.line_height|default('1.15') }} }
+\setlist[itemize]{noitemsep, topsep=3pt, leftmargin=1.5em, label={\color{lightgray}\textbullet}}
+
+% Clean minimal sections with light gray rule
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\vspace{0.2ex}{\color{lightgray}\hrule height 0.4pt}\vspace{0.5ex}]
+\titlespacing{\section}{0pt}{3ex}{1.5ex}
+
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% Spacious executive header
+\vspace*{1ex}
+{\Huge \bfseries {{ personal.name }}}
+{% if personal.title %} \par \vspace{0.8ex} {\color{ACCENTGRAY}\large {{ personal.title }} } {% endif %}
+
+\vspace{1.5ex}
+{% set contact_items = [] %}
+{% if personal.email %}{% set _ = contact_items.append(personal.email) %}{% endif %}
+{% if personal.phone %}{% set _ = contact_items.append(personal.phone) %}{% endif %}
+{% if personal.location %}{% set _ = contact_items.append(personal.location) %}{% endif %}
+{% if personal.website %}{% set _ = contact_items.append("\href{https://" ~ personal.website ~ "}{ " ~ personal.website ~ " }") %}{% endif %}
+{% if contact_items %}
+\par {\color{ACCENTGRAY}\small {{ contact_items|join(' \quad ') }} }
+{% endif %}
+
+\vspace{3ex}
+
+{% for section in sections %}
+\section*{ {{ section.title }} }
+{% if section.type == 'experience' or section.type == 'education' or section.type == 'projects' %}
+    {% for item in section.items %}
+    \noindent {\bfseries {{ item.organization|default(item.institution) }} } \hfill {\color{ACCENTGRAY} {{ item.date }} }\\
+    {\color{ACCENTGRAY}\itshape {{ item.role|default(item.degree) }} } \hfill {\color{LIGHTGRAY}\small {{ item.location }} }
+    {% if item.bullets and item.bullets|join('')|trim %}
+    \begin{itemize}
+        {% for bullet in item.bullets %}
+        {% if bullet %}\item {{ bullet }}{% endif %}
+        {% endfor %}
+    \end{itemize}
+    {% endif %}
+    \vspace{1.5ex}
+    {% endfor %}
+{% elif section.type == 'skills' %}
+    {% for category in section.items %}
+    \noindent \textbf{ {{ category.label }}: } {\color{ACCENTGRAY} {{ category['list']|join(' \;$\cdot$\; ') }} }\\[0.5ex]
+    {% endfor %}
+{% elif section.type == 'other' %}
+    {% for item in section.items %}
+    \noindent {\bfseries {{ item.title }} } {% if item.date %}\hfill {\color{ACCENTGRAY} {{ item.date }} }{% endif %}
+    {% if item.subtitle %} \\ {\color{ACCENTGRAY}\itshape {{ item.subtitle }} } {% endif %}
+    {% if item.bullets and item.bullets|join('')|trim %}
+    \begin{itemize}
+        {% for bullet in item.bullets %}
+        {% if bullet %}\item {{ bullet }}{% endif %}
+        {% endfor %}
+    \end{itemize}
+    {% endif %}
+    \vspace{1.5ex}
+    {% endfor %}
+{% else %}
+    {{ section.content }}
+{% endif %}
+{% endfor %}
+
+\end{document}

@@ -1,0 +1,60 @@
+\documentclass[{{ theme.font_size|default('11pt') }}, {{ theme.paper_size|default('a4paper') }}]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+% Font selection via LaTeX packages (works with both pdfTeX and XeTeX)
+{% if theme.font_family == 'serif' %}
+  \usepackage{lmodern}
+{% elif theme.font_family == 'sourcesanspro' %}
+  \usepackage[default]{sourcesanspro}
+{% elif theme.font_family == 'Roboto' %}
+  \usepackage[sfdefault]{roboto}
+{% elif theme.font_family == 'Montserrat' %}
+  \usepackage[defaultfam]{montserrat}
+{% elif theme.font_family == 'Lora' %}
+  \usepackage{lmodern}
+{% elif theme.font_family == 'Playfair Display' %}
+  \usepackage{lmodern}
+{% elif theme.font_family == 'Courier Prime' %}
+  \usepackage{courier}
+  \renewcommand{\familydefault}{\ttdefault}
+{% else %}
+  \usepackage{inter}
+{% endif %}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{setspace}
+
+\setstretch{ {{ theme.line_height|default('1.15') }} }
+
+\geometry{
+    {{ theme.paper_size|default('a4paper') }},
+    margin={{ theme.margins|default('0.75in') }}
+}
+
+\pagestyle{empty}
+\setlist[itemize]{noitemsep, topsep=0pt, leftmargin=1.5em}
+
+% Primary Theme Color
+{% set p_color = theme.primary_color|default('#000000')|replace('#', '') -%}
+{% if not p_color %}{% set p_color = '000000' %}{% endif -%}
+\definecolor{PRIMARY}{HTML}{ {{- p_color -}} }
+
+% Custom section formatting
+\titleformat{\section}{\Large\bfseries\color{PRIMARY}}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{1ex}{1ex}
+
+\setlength{\parskip}{ {{ theme.paragraph_spacing|default('1ex') }} }
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+{% for block in regions.main %}
+    {{ blocks[block] }}
+{% endfor %}
+
+\end{document}

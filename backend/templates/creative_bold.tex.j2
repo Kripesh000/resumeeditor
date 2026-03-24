@@ -1,0 +1,108 @@
+\documentclass[{{ settings.font_size|default('11pt') }}, {{ settings.paper_size|default('a4paper') }}]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+{% if settings.font_family == 'inter' %}
+{% elif settings.font_family == 'sourcesanspro' %}
+{% elif settings.font_family == 'Roboto' %}
+{% elif settings.font_family == 'Montserrat' %}
+\renewcommand{\familydefault}{\sfdefault}
+{% elif settings.font_family == 'serif' %}
+{% elif settings.font_family == 'Lora' %}
+{% elif settings.font_family == 'Courier Prime' %}
+\renewcommand{\familydefault}{\ttdefault}
+{% else %}
+{% endif %}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{amssymb}
+
+
+
+\usepackage{setspace}
+
+\geometry{
+    {{ settings.paper_size|default('a4paper') }},
+    margin={{ settings.margins|default('0.75in') }}
+}
+
+{% set p_color = settings.primary_color|default('#2563EB')|replace('#', '') -%}
+{% if not p_color %}{% set p_color = '2563EB' %}{% endif -%}
+\definecolor{PRIMARY}{HTML}{ {{- p_color -}} }
+\definecolor{DARKTEXT}{HTML}{1F2937}
+\definecolor{SUBTEXT}{HTML}{6B7280}
+
+\pagestyle{empty}
+\setstretch{ {{ settings.line_height|default('1.1') }} }
+\setlist[itemize]{noitemsep, topsep=2pt, leftmargin=1.5em, label={\color{PRIMARY}$\blacktriangleright$}}
+
+% Bold colored sections
+\titleformat{\section}{\Large\bfseries\color{PRIMARY}\MakeUppercase}{}{0em}{}
+\titlespacing{\section}{0pt}{2.5ex}{1ex}
+
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% Bold creative header with color accent
+{\color{PRIMARY}\rule{\textwidth}{3pt}}\\[1.5ex]
+{\Huge \bfseries \color{DARKTEXT} {{ personal.name }}}
+{% if personal.title %} \par \vspace{0.8ex} {\Large \color{PRIMARY} {{ personal.title }}} {% endif %}
+
+{% set contact_items = [] %}
+{% if personal.email %}{% set _ = contact_items.append(personal.email) %}{% endif %}
+{% if personal.phone %}{% set _ = contact_items.append(personal.phone) %}{% endif %}
+{% if personal.location %}{% set _ = contact_items.append(personal.location) %}{% endif %}
+{% if personal.website %}{% set _ = contact_items.append("\href{https://" ~ personal.website ~ "}{ " ~ personal.website ~ " }") %}{% endif %}
+{% if personal.github %}{% set _ = contact_items.append("\href{https://github.com/" ~ personal.github ~ "}{ " ~ personal.github ~ " }") %}{% endif %}
+
+{% if contact_items %}
+\par \vspace{0.8ex} {\color{SUBTEXT}\small {{ contact_items|join(' | ') }} }
+{% endif %}
+
+\par \vspace{0.5ex}
+{\color{PRIMARY}\rule{\textwidth}{1pt}}
+
+\vspace{2ex}
+
+{% for section in sections %}
+\section*{ {{ section.title }} }
+{% if section.type == 'experience' or section.type == 'education' or section.type == 'projects' %}
+    {% for item in section.items %}
+    \noindent {\large \bfseries\color{DARKTEXT} {{ item.organization|default(item.institution) }} } \hfill {\color{SUBTEXT} {{ item.date }} }\\
+    {\color{PRIMARY}\itshape {{ item.role|default(item.degree) }} } \hfill {\color{SUBTEXT}\small {{ item.location }} }
+    {% if item.bullets and item.bullets|join('')|trim %}
+    \begin{itemize}
+        {% for bullet in item.bullets %}
+        {% if bullet %}\item {\color{DARKTEXT} {{ bullet }} }{% endif %}
+        {% endfor %}
+    \end{itemize}
+    {% endif %}
+    \vspace{1ex}
+    {% endfor %}
+{% elif section.type == 'skills' %}
+    {% for category in section.items %}
+    \noindent {\bfseries\color{DARKTEXT} {{ category.label }}: } {\color{SUBTEXT} {{ category['list']|join(', ') }} }\\[0.4ex]
+    {% endfor %}
+{% elif section.type == 'other' %}
+    {% for item in section.items %}
+    \noindent {\large \bfseries\color{DARKTEXT} {{ item.title }} } {% if item.date %}\hfill {\color{SUBTEXT} {{ item.date }} }{% endif %}
+    {% if item.subtitle %} \\ {\color{PRIMARY}\itshape {{ item.subtitle }} } {% endif %}
+    {% if item.bullets and item.bullets|join('')|trim %}
+    \begin{itemize}
+        {% for bullet in item.bullets %}
+        {% if bullet %}\item {\color{darktext} {{ bullet }} }{% endif %}
+        {% endfor %}
+    \end{itemize}
+    {% endif %}
+    \vspace{1.2ex}
+    {% endfor %}
+{% else %}
+    {{ section.content }}
+{% endif %}
+{% endfor %}
+
+\end{document}

@@ -1,0 +1,27 @@
+% Experience Block
+\vspace{ {{ theme.section_spacing|default('2ex') }} }
+\section*{ {{ section.title }} }
+{% for item in section.items %}
+\noindent {\large \bfseries {{ item.organization }} } \hfill {{ item.location }}
+{% if item.role or item.date %}
+\\ {\itshape {{ item.role }} } \hfill {{ item.date }}
+{% endif %}
+{% if item.bullets and item.bullets|join('')|trim %}
+\begin{itemize}[label={
+    {% if theme.bullet_style == 'square' %}$\blacksquare$
+    {% elif theme.bullet_style == 'arrow' %}$\rightarrow$
+    {% elif theme.bullet_style == 'hyphen' %}-
+    {% else %}\textbullet
+    {% endif %}
+}]
+    {% for bullet in item.bullets %}
+    {% if bullet %}
+    \item {{ bullet }}
+    {% endif %}
+    {% endfor %}
+\end{itemize}
+{% endif %}
+{% if not loop.last %}
+\vspace{ {{ theme.paragraph_spacing|default('1ex') }} }
+{% endif %}
+{% endfor %}
