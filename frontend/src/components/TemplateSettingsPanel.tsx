@@ -121,9 +121,9 @@ export const TemplateSettingsPanel: React.FC<TemplateSettingsPanelProps> = ({ se
       </div>
 
       {/* Layout Controls */}
-      <div className="p-5 border-b border-[var(--muted)]">
+    <div className="p-5 border-b border-[var(--muted)]">
         <h3 className="text-[10px] font-bold uppercase tracking-widest text-[var(--muted-foreground)] mb-3">Page Layout</h3>
-        <div className="space-y-3">
+        <div className="space-y-4">
           <div className="flex flex-col gap-1.5">
             <div className="flex justify-between items-center">
               <label className="text-[10px] font-bold uppercase text-[var(--muted-foreground)]">Master Margins</label>
@@ -137,7 +137,48 @@ export const TemplateSettingsPanel: React.FC<TemplateSettingsPanelProps> = ({ se
             />
           </div>
 
-          <div className="flex flex-col gap-1.5 pt-2">
+          <div className="pt-2 border-t border-[var(--muted)]/30 space-y-4">
+            <div className="flex flex-col gap-1.5">
+              <div className="flex justify-between items-center">
+                <label className="text-[10px] font-bold uppercase text-[var(--muted-foreground)]">Section Spacing</label>
+                <span className="text-[10px] font-mono text-[var(--primary)] font-bold">{settings.section_spacing || '2.5ex'}</span>
+              </div>
+              <input 
+                type="range" min="1.0" max="6.0" step="0.1"
+                value={parseFloat(settings.section_spacing || '2.5')} 
+                onInput={(e) => updateSettings({ section_spacing: `${(e.target as HTMLInputElement).value}ex` })}
+                className="accent-[var(--foreground)] w-full"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <div className="flex justify-between items-center">
+                <label className="text-[10px] font-bold uppercase text-[var(--muted-foreground)]">Item Spacing</label>
+                <span className="text-[10px] font-mono text-[var(--primary)] font-bold">{settings.item_spacing || '1.5ex'}</span>
+              </div>
+              <input 
+                type="range" min="0.5" max="3.0" step="0.1"
+                value={parseFloat(settings.item_spacing || '1.5')} 
+                onInput={(e) => updateSettings({ item_spacing: `${(e.target as HTMLInputElement).value}ex` })}
+                className="accent-[var(--foreground)] w-full"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <div className="flex justify-between items-center">
+                <label className="text-[10px] font-bold uppercase text-[var(--muted-foreground)]">Paragraph Spacing</label>
+                <span className="text-[10px] font-mono text-[var(--primary)] font-bold">{settings.paragraph_spacing || '1ex'}</span>
+              </div>
+              <input 
+                type="range" min="0" max="2.0" step="0.1"
+                value={parseFloat(settings.paragraph_spacing || '1.0')} 
+                onInput={(e) => updateSettings({ paragraph_spacing: `${(e.target as HTMLInputElement).value}ex` })}
+                className="accent-[var(--foreground)] w-full"
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-1.5 pt-2 border-t border-[var(--muted)]/30">
             <label className="text-[10px] font-bold uppercase text-[var(--muted-foreground)]">Bullet Style</label>
             <div className="grid grid-cols-5 gap-1.5">
               {[

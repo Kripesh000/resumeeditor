@@ -172,3 +172,71 @@ async def test_render_tectonic_success_and_failure(client, mocker):
     response_fail = await client.post("/api/render", json=payload, headers=headers)
     assert response_fail.status_code == 500
     assert "Tectonic compilation error" in response_fail.json()["detail"]
+
+@pytest.mark.asyncio
+async def test_lifespan_logic():
+    # Test line 23-24 in main.py by calling the lifespan context manager directly
+    from main import lifespan
+    from unittest.mock import MagicMock
+    app_mock = MagicMock()
+    async with lifespan(app_mock):
+        pass
+
+@pytest.mark.asyncio
+async def test_render_cleanup_error(client, mocker):
+    headers = await auth_headers(client, "cov9@example.com")
+    payload = {
+        "personal": {"name": "Test Cleanup"},
+        "sections": [],
+        "template_name": "modern_serif"
+    }
+    
+    # Mock subprocess.run to succeed
+    mocker.patch("subprocess.run").return_value.returncode = 0
+    mocker.patch("os.path.exists", return_value=True)
+    mocker.patch("main.FileResponse", return_value={"status": "ok"})
+    
+    # Mock shutil.rmtree to raise an exception inside the cleanup task
+    import shutil
+    mocker.patch("shutil.rmtree", side_effect=Exception("Cleanup fail"))
+    
+    # Trigger render - the background task will hit lines 497-498
+    response = await client.post("/api/render", json=payload, headers=headers)
+    assert response.status_code == 200
+    
+    # We don't need to call it manually, it's triggered by the background task
+    # and the output shows it was hit.
+
+@pytest.mark.asyncio
+async def test_render_generic_exception(client, mocker):
+    headers = await auth_headers(client, "cov10@example.com")
+    payload = {
+        "personal": {"name": "Test Generic Error"},
+        "sections": [],
+        "template_name": "modern_serif"
+    }
+    
+    # Mock subprocess.run to raise a generic Exception (tests lines 536-541)
+    mocker.patch("subprocess.run", side_effect=Exception("Uncaught error"))
+    
+    response = await client.post("/api/render", json=payload, headers=headers)
+    assert response.status_code == 500
+    assert "Render error: Uncaught error" in response.json()["detail"]
+
+@pytest.mark.asyncio
+async def test_render_missing_section_data_in_structure(client):
+    headers = await auth_headers(client, "cov11@example.com")
+    # This hits line 435: block_id in structure but not in processed_sections items
+    payload = {
+        "personal": {"name": "Test Missing Section"},
+        "sections": [
+            {"id": 1, "type": "experience", "title": "Exp", "items": []}
+        ],
+        "structure": {
+            "main": ["header", "non_existent_type"]
+        }
+    }
+    response = await client.post("/api/render?debug=true", json=payload, headers=headers)
+    assert response.status_code == 200
+    latex = response.json()["latex_content"]
+    assert "non_existent_type" not in latex

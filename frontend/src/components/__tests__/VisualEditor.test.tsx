@@ -148,7 +148,6 @@ describe('VisualEditor', () => {
     const onChange = vi.fn();
     render(<VisualEditor data={makeData()} onChange={onChange} />);
     const moveUpBtns = screen.getAllByTitle("Move Up");
-    // Click move up on the second section
     fireEvent.click(moveUpBtns[1]);
     expect(onChange).toHaveBeenCalled();
   });
@@ -157,8 +156,147 @@ describe('VisualEditor', () => {
     const onChange = vi.fn();
     render(<VisualEditor data={makeData()} onChange={onChange} />);
     const moveDownBtns = screen.getAllByTitle("Move Down");
-    // Click move down on the first section
     fireEvent.click(moveDownBtns[0]);
     expect(onChange).toHaveBeenCalled();
+  });
+
+  it('calls onChange when GitHub is edited', () => {
+    const onChange = vi.fn();
+    render(<VisualEditor data={makeData()} onChange={onChange} />);
+    fireEvent.change(screen.getByPlaceholderText("github.com/johndoe"), { target: { value: "github.com/janedoe" } });
+    expect(onChange).toHaveBeenCalled();
+  });
+
+  it('adds other section when Other Content button is clicked', () => {
+    const onChange = vi.fn();
+    render(<VisualEditor data={makeData()} onChange={onChange} />);
+
+    const addBtn = screen.getByText(/Other Content/i).closest('button');
+    if (addBtn) {
+      fireEvent.click(addBtn);
+      expect(onChange).toHaveBeenCalledWith(
+        expect.objectContaining({
+          sections: expect.arrayContaining([
+            expect.objectContaining({ type: "other" })
+          ])
+        })
+      );
+    }
+  });
+
+  it('adds skills section with default item', () => {
+    const onChange = vi.fn();
+    render(<VisualEditor data={makeData()} onChange={onChange} />);
+    const addBtn = screen.getByText(/Skill Sets/i).closest('button');
+    if (addBtn) {
+      fireEvent.click(addBtn);
+      expect(onChange).toHaveBeenCalledWith(
+        expect.objectContaining({
+          sections: expect.arrayContaining([
+            expect.objectContaining({ type: "skills", items: [{ label: "Skills", list: [""] }] })
+          ])
+        })
+      );
+    }
+  });
+
+  it('adds projects section', () => {
+    const onChange = vi.fn();
+    render(<VisualEditor data={makeData()} onChange={onChange} />);
+    const addBtn = screen.getByText(/Projects/i).closest('button');
+    if (addBtn) {
+      fireEvent.click(addBtn);
+      expect(onChange).toHaveBeenCalledWith(expect.objectContaining({
+        sections: expect.arrayContaining([expect.objectContaining({ type: "projects", items: [] })])
+      }));
+    }
+  });
+
+  it('renders default icon for unknown section type', () => {
+    const data = makeData();
+    data.sections.push({ id: 99, type: 'unknown', title: 'Unknown', items: [] });
+    render(<VisualEditor data={data} onChange={vi.fn()} />);
+    expect(screen.getByDisplayValue("Unknown")).toBeInTheDocument();
+  });
+
+  it('calls onChange when a section title is edited', () => {
+    const onChange = vi.fn();
+    render(<VisualEditor data={makeData()} onChange={onChange} />);
+    fireEvent.change(screen.getByDisplayValue("Experience"), { target: { value: "Work History" } });
+    expect(onChange).toHaveBeenCalled();
+  });
+
+  it('adds experience section', () => {
+    const onChange = vi.fn();
+    // Using empty data ensures all "Add" buttons are visible
+    const data = { personal: makeData().personal, sections: [] };
+    render(<VisualEditor data={data} onChange={onChange} />);
+    const addBtn = screen.getByText("Work Experience");
+    fireEvent.click(addBtn);
+    expect(onChange).toHaveBeenCalledWith(expect.objectContaining({
+      sections: expect.arrayContaining([expect.objectContaining({ type: "experience", items: [] })])
+    }));
+  });
+
+  it('adds education section when Education button is clicked', () => {
+    const onChange = vi.fn();
+    const data = { personal: makeData().personal, sections: [] };
+    render(<VisualEditor data={data} onChange={onChange} />);
+    const addBtn = screen.getByText("Education");
+    fireEvent.click(addBtn);
+    expect(onChange).toHaveBeenCalledWith(expect.objectContaining({
+      sections: expect.arrayContaining([expect.objectContaining({ type: "education", items: [] })])
+    }));
+  });
+
+  it('adds other section when Other Content button is clicked', () => {
+    const onChange = vi.fn();
+    // Use data without "other" section
+    const data = { personal: makeData().personal, sections: [] };
+    render(<VisualEditor data={data} onChange={onChange} />);
+    const addBtn = screen.getByText("Other Content");
+    fireEvent.click(addBtn);
+    expect(onChange).toHaveBeenCalledWith(expect.objectContaining({
+      sections: expect.arrayContaining([expect.objectContaining({ type: "other" })])
+    }));
+  });
+  it('adds skills section when Skill Sets button is clicked', () => {
+    const onChange = vi.fn();
+    const data = { personal: makeData().personal, sections: [] };
+    render(<VisualEditor data={data} onChange={onChange} />);
+    const addBtn = screen.getByText("Skill Sets");
+    fireEvent.click(addBtn);
+    expect(onChange).toHaveBeenCalledWith(expect.objectContaining({
+      sections: expect.arrayContaining([expect.objectContaining({ type: "skills" })])
+    }));
+  });
+
+  it('moves section down', () => {
+    const onChange = vi.fn();
+    const data = { 
+      personal: makeData().personal, 
+      sections: [
+        { id: 1, type: "experience", title: "Exp", items: [] },
+        { id: 2, type: "education", title: "Edu", items: [] }
+      ] 
+    };
+    render(<VisualEditor data={data} onChange={onChange} />);
+    const moveDownBtns = screen.getAllByTitle("Move Down");
+    fireEvent.click(moveDownBtns[0]);
+    expect(onChange).toHaveBeenCalledWith(expect.objectContaining({
+      sections: [
+        expect.objectContaining({ id: 2 }),
+        expect.objectContaining({ id: 1 })
+      ]
+    }));
+  });
+
+  it('renders section with idx fallback when id is missing', () => {
+    const data = { 
+      personal: makeData().personal, 
+      sections: [{ type: "experience", title: "Exp", items: [] }] 
+    };
+    render(<VisualEditor data={data} onChange={vi.fn()} />);
+    expect(screen.getByDisplayValue("Exp")).toBeInTheDocument();
   });
 });

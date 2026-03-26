@@ -420,10 +420,14 @@ async def render_resume(request: RenderRequest, background_tasks: BackgroundTask
         header_tpl = env.get_template("header.tex.j2")
         rendered_blocks["header"] = header_tpl.render(personal=processed_personal, theme=current_theme)
         
-        # Derive order from processed_sections (VisualEditor source of truth)
-        main_blocks = ["header"] + [s.type for s in processed_sections]
-        # De-duplicate while preserving order
-        main_blocks = list(dict.fromkeys(main_blocks))
+        # If request explicitly provided a structure, use it (strict).
+        # Otherwise, derive from processed_sections (sync behavior).
+        if request.structure and "main" in request.structure:
+            main_blocks = request.structure["main"]
+        else:
+            main_blocks = ["header"] + [s.type for s in processed_sections]
+            # De-duplicate while preserving order
+            main_blocks = list(dict.fromkeys(main_blocks))
         
         for block_id in main_blocks:
             if block_id == "header":

@@ -48,7 +48,7 @@
 
 
 \titleformat{\section}{\Large\bfseries\color{gray!80!black}}{}{0em}{}[\titlerule]
-\titlespacing{\section}{0pt}{2ex}{1.5ex}
+\titlespacing{\section}{0pt}{ {{ settings.section_spacing|default('2ex') }} }{1.5ex}
 
 \begin{document}
 
@@ -87,12 +87,13 @@
         {% endfor %}
     \end{itemize}
     {% endif %}
-    \vspace{1.5ex}
+    \vspace{ {{ settings.item_spacing|default('1.5ex') }} }
     {% endfor %}
 {% elif section.type == 'skills' %}
     \begin{itemize}
     {% for category in section.items %}
         \item \textbf{ {{ category.label }}: } {{ category['list']|join(', ') }}
+        {% if not loop.last %} \vspace{ {{ settings.item_spacing|default('1.5ex') }} } {% endif %}
     {% endfor %}
     \end{itemize}
 {% elif section.type == 'other' %}
@@ -106,7 +107,7 @@
         {% endfor %}
     \end{itemize}
     {% endif %}
-    \vspace{1.5ex}
+    \vspace{ {{ settings.item_spacing|default('1.5ex') }} }
     {% endfor %}
 {% else %}
     {{ section.content }}

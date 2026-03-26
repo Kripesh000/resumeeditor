@@ -46,7 +46,7 @@
 
 % Custom section formatting
 \titleformat{\section}{\Large\bfseries\color{PRIMARY}}{}{0em}{}[\titlerule]
-\titlespacing{\section}{0pt}{1ex}{1ex}
+\titlespacing{\section}{0pt}{ {{ theme.section_spacing|default('1ex') }} }{1ex}
 
 \setlength{\parskip}{ {{ theme.paragraph_spacing|default('1ex') }} }
 \setlength{\parindent}{0pt}

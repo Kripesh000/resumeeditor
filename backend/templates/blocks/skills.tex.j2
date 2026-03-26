@@ -1,14 +1,9 @@
 % Skills Block
 \vspace{ {{ theme.section_spacing|default('2ex') }} }
 \section*{ {{ section.title }} }
-\begin{itemize}[label={
-    {% if theme.bullet_style == 'square' %}$\blacksquare$
-    {% elif theme.bullet_style == 'arrow' %}$\rightarrow$
-    {% elif theme.bullet_style == 'hyphen' %}-
-    {% else %}\textbullet
-    {% endif %}
-}]
+\begin{itemize}
 {% for category in section.items %}
-    \item \textbf{ {{ category.label }}: } {{ category.list|join(', ') }}
+    \item \textbf{ {{ category.label }}: } {{ category['list']|join(', ') }} 
+    {% if not loop.last %} \vspace{ {{ theme.item_spacing|default('0.2ex') }} } {% endif %}
 {% endfor %}
 \end{itemize}

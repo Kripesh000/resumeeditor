@@ -106,18 +106,18 @@ export function SectionEditor({ section, icon, onChange, onDelete, onMoveUp, onM
                         <span className="text-[var(--muted-foreground)] mt-2 w-1.5 h-1.5 rounded-full bg-[var(--muted)] shrink-0" />
                         <textarea
                           value={bullet}
-                          onChange={(e) => {
-                            const newBullets = [...item.bullets];
-                            newBullets[bIdx] = e.target.value;
-                            handleItemChange(idx, "bullets", newBullets);
-                          }}
                           className="w-full bg-transparent resize-none focus:outline-none text-sm leading-relaxed py-1 transition-all"
                           rows={1}
                           placeholder="Architected high-performance systems using..."
-                          onInput={(e) => {
+                          onChange={(e) => {
                             const target = e.target as HTMLTextAreaElement;
+                            // Auto-resize logic
                             target.style.height = 'auto';
                             target.style.height = target.scrollHeight + 'px';
+
+                            const newBullets = [...item.bullets];
+                            newBullets[bIdx] = target.value;
+                            handleItemChange(idx, "bullets", newBullets);
                           }}
                         />
                         <button 
@@ -169,18 +169,18 @@ export function SectionEditor({ section, icon, onChange, onDelete, onMoveUp, onM
                         <span className="text-[var(--muted-foreground)] mt-2 w-1.5 h-1.5 rounded-full bg-[var(--muted)] shrink-0" />
                         <textarea
                           value={bullet}
-                          onChange={(e) => {
-                            const newBullets = [...item.bullets];
-                            newBullets[bIdx] = e.target.value;
-                            handleItemChange(idx, "bullets", newBullets);
-                          }}
-                          className="w-full bg-transparent resize-none focus:outline-none text-sm leading-relaxed py-1 transition-all"
                           rows={1}
                           placeholder="Brief description or outcome..."
-                          onInput={(e) => {
+                          className="w-full bg-transparent resize-none focus:outline-none text-sm leading-relaxed py-1 transition-all"
+                          onChange={(e) => {
                             const target = e.target as HTMLTextAreaElement;
+                            // Auto-resize logic
                             target.style.height = 'auto';
                             target.style.height = target.scrollHeight + 'px';
+
+                            const newBullets = [...item.bullets];
+                            newBullets[bIdx] = target.value;
+                            handleItemChange(idx, "bullets", newBullets);
                           }}
                         />
                         <button 

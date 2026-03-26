@@ -59,4 +59,16 @@ describe('ControlPanel', () => {
     render(<ControlPanel {...defaultProps} lastSaved={null} />);
     expect(screen.queryByText(/Saved/i)).not.toBeInTheDocument();
   });
+
+  it('shows save loading state', () => {
+    render(<ControlPanel {...defaultProps} saveLoading={true} />);
+    expect(screen.getByText(/Saving\.\.\./i)).toBeInTheDocument();
+    const saveBtn = screen.getByTitle(/Save to Cloud/i);
+    expect(saveBtn).toBeDisabled();
+  });
+
+  it('renders download tooltip', () => {
+    render(<ControlPanel {...defaultProps} />);
+    expect(screen.getByText(/Download PDF/i)).toBeInTheDocument();
+  });
 });

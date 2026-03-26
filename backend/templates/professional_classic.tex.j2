@@ -51,7 +51,7 @@
 
 % Classic ruled sections
 \titleformat{\section}{\large\bfseries\MakeUppercase}{}{0em}{}[\vspace{0.3ex}\hrule height 0.8pt\vspace{0.5ex}]
-\titlespacing{\section}{0pt}{2ex}{1ex}
+\titlespacing{\section}{0pt}{ {{ settings.section_spacing|default('2ex') }} }{1ex}
 
 \begin{document}
 
@@ -91,11 +91,12 @@
         {% endfor %}
     \end{itemize}
     {% endif %}
-    \vspace{0.8ex}
+    \vspace{ {{ settings.item_spacing|default('0.8ex') }} }
     {% endfor %}
 {% elif section.type == 'skills' %}
     {% for category in section.items %}
-    \noindent \textbf{ {{ category.label }}: } {{ category['list']|join(', ') }}\\[0.3ex]
+    \noindent \textbf{ {{ category.label }}: } {{ category['list']|join(', ') }}
+    {% if not loop.last %} \par \vspace{ {{ settings.item_spacing|default('0.3ex') }} } {% endif %}
     {% endfor %}
 {% elif section.type == 'other' %}
     {% for item in section.items %}
@@ -108,7 +109,7 @@
         {% endfor %}
     \end{itemize}
     {% endif %}
-    \vspace{0.8ex}
+    \vspace{ {{ settings.item_spacing|default('0.8ex') }} }
     {% endfor %}
 {% else %}
     {{ section.content }}

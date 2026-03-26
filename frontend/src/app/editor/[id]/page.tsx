@@ -63,7 +63,8 @@ const DEFAULT_DATA = {
     primary_color: "#000000",
     font_family: "inter",
     paragraph_spacing: "1ex",
-    section_spacing: "2ex",
+    section_spacing: "2.5ex",
+    item_spacing: "1.5ex",
     bullet_style: "dot"
   }
 };

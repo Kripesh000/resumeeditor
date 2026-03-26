@@ -40,9 +40,9 @@
 
 % Clean minimal sections with light gray rule
 \titleformat{\section}{\large\bfseries}{}{0em}{}[\vspace{0.2ex}{\color{lightgray}\hrule height 0.4pt}\vspace{0.5ex}]
-\titlespacing{\section}{0pt}{3ex}{1.5ex}
+\titlespacing{\section}{0pt}{ {{ settings.section_spacing|default('3ex') }} }{1.5ex}
 
-\setlength{\parskip}{0pt}
+\setlength{\parskip}{ {{ settings.paragraph_spacing|default('0pt') }} }
 \setlength{\parindent}{0pt}
 
 \begin{document}
@@ -77,11 +77,12 @@
         {% endfor %}
     \end{itemize}
     {% endif %}
-    \vspace{1.5ex}
+    \vspace{ {{ settings.item_spacing|default('1.5ex') }} }
     {% endfor %}
 {% elif section.type == 'skills' %}
     {% for category in section.items %}
-    \noindent \textbf{ {{ category.label }}: } {\color{ACCENTGRAY} {{ category['list']|join(' \;$\cdot$\; ') }} }\\[0.5ex]
+    \noindent \textbf{ {{ category.label }}: } {\color{ACCENTGRAY} {{ category['list']|join(' \;$\cdot$\; ') }} }
+    {% if not loop.last %} \par \vspace{ {{ settings.item_spacing|default('0.5ex') }} } {% endif %}
     {% endfor %}
 {% elif section.type == 'other' %}
     {% for item in section.items %}
@@ -94,7 +95,7 @@
         {% endfor %}
     \end{itemize}
     {% endif %}
-    \vspace{1.5ex}
+    \vspace{ {{ settings.item_spacing|default('1.5ex') }} }
     {% endfor %}
 {% else %}
     {{ section.content }}

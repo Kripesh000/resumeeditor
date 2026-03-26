@@ -15,5 +15,5 @@
     {% endfor %}
 \end{itemize}
 {% endif %}
-\vspace{1.5ex}
+\vspace{ {{ theme.item_spacing|default('1.5ex') }} }
 {% endfor %}

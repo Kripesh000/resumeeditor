@@ -40,9 +40,9 @@
 
 % Bold colored sections
 \titleformat{\section}{\Large\bfseries\color{PRIMARY}\MakeUppercase}{}{0em}{}
-\titlespacing{\section}{0pt}{2.5ex}{1ex}
+\titlespacing{\section}{0pt}{ {{ settings.section_spacing|default('2.5ex') }} }{1ex}
 
-\setlength{\parskip}{0pt}
+\setlength{\parskip}{ {{ settings.paragraph_spacing|default('0pt') }} }
 \setlength{\parindent}{0pt}
 
 \begin{document}
@@ -81,11 +81,12 @@
         {% endfor %}
     \end{itemize}
     {% endif %}
-    \vspace{1ex}
+    \vspace{ {{ settings.item_spacing|default('1ex') }} }
     {% endfor %}
 {% elif section.type == 'skills' %}
     {% for category in section.items %}
-    \noindent {\bfseries\color{DARKTEXT} {{ category.label }}: } {\color{SUBTEXT} {{ category['list']|join(', ') }} }\\[0.4ex]
+    \noindent {\bfseries\color{DARKTEXT} {{ category.label }}: } {\color{SUBTEXT} {{ category['list']|join(', ') }} }
+    {% if not loop.last %} \par \vspace{ {{ settings.item_spacing|default('0.4ex') }} } {% endif %}
     {% endfor %}
 {% elif section.type == 'other' %}
     {% for item in section.items %}
@@ -98,7 +99,7 @@
         {% endfor %}
     \end{itemize}
     {% endif %}
-    \vspace{1.2ex}
+    \vspace{ {{ settings.item_spacing|default('1.2ex') }} }
     {% endfor %}
 {% else %}
     {{ section.content }}

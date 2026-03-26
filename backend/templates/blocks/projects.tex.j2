@@ -10,5 +10,7 @@
     {% endfor %}
 \end{itemize}
 {% endif %}
-\vspace{1ex}
+{% if not loop.last %}
+\vspace{ {{ theme.item_spacing|default('1ex') }} }
+{% endif %}
 {% endfor %}

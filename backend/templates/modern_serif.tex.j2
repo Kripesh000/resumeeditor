@@ -65,11 +65,7 @@
 {% endif %}
 
 \titleformat{\section}{\large\scshape\raggedright\color{PRIMARY}}{}{0em}{}[\color{PRIMARY}\titlerule]
-{% if settings.section_spacing %}
-\titlespacing{\section}{0pt}{ {{ settings.section_spacing }} }{1ex}
-{% else %}
-\titlespacing{\section}{0pt}{1.5ex}{1ex}
-{% endif %}
+\titlespacing{\section}{0pt}{ {{ settings.section_spacing|default('1.5ex') }} }{1ex}
 
 \begin{document}
 
@@ -100,12 +96,13 @@
         {% endfor %}
     \end{itemize}
     {% endif %}
-    \vspace{1ex}
+    \vspace{ {{ settings.item_spacing|default('1ex') }} }
     {% endfor %}
 {% elif section.type == 'skills' %}
     \begin{itemize}
     {% for category in section.items %}
         \item \textbf{ {{ category.label }}: } {{ category['list']|join(', ') }}
+        {% if not loop.last %} \vspace{ {{ settings.item_spacing|default('1ex') }} } {% endif %}
     {% endfor %}
     \end{itemize}
 {% elif section.type == 'other' %}
@@ -119,7 +116,7 @@
         {% endfor %}
     \end{itemize}
     {% endif %}
-    \vspace{1ex}
+    \vspace{ {{ settings.item_spacing|default('1ex') }} }
     {% endfor %}
 {% else %}
     {{ section.content }}
